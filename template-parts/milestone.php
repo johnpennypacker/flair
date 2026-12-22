@@ -24,8 +24,8 @@ if( isset( $attributes['orientation'] ) ) {
 	<div class="flair-milestone">
 		<div class="timeline"></div>
 		<div class="details">
-			<div class="date flair-eyebrow"><?php echo esc_html( $attributes['date'] ); ?></div>
-			<?php echo wp_kses_post( $args['content'] ); ?>
+			<div class="date flair-eyebrow"><?php echo flair_inline_text( $attributes['date'] ?? '' ); ?></div>
+			<?php echo $args['content']; ?>
 		</div>
 	</div>
 </div>

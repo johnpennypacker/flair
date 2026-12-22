@@ -81,6 +81,23 @@ const focalPointToPosition = ( point ) => {
 };
 
 /**
+ * Whether the media is a video, judged by its file extension.
+ * `flair_asset_is_video()` in flair.php decides for the front end.
+ *
+ * @param {?string} url Address of the media.
+ * @return {boolean} True for a video.
+ */
+const isVideo = ( url ) => /\.(mp4|m4v|webm|ogv|mov|qt|wmv|avi|mpe?g|3gpp?|3g2|3gp2|mkv|flv|asf|asx|wmx|wm|divx)$/i.test( ( url || '' ).split( /[?#]/ )[ 0 ] );
+
+/**
+ * The overlay's colour attribute holds either a colour or a gradient.
+ *
+ * @param {?string} value The overlayColor attribute.
+ * @return {boolean} True for a gradient.
+ */
+const isGradient = ( value ) => ( value || '' ).includes( 'gradient(' );
+
+/**
  * The edit function describes the structure of your block in the context of the
  * editor. This represents what the editor will render when the block is used.
  *
@@ -282,9 +299,13 @@ export default function Edit(props) {
 		if( post.asset.url ) {
 			return (
 				<figure class="media">
-					<img
-					src={post.asset.url}
-					alt={post.asset.alt} />
+					{ isVideo( post.asset.url ) ? (
+						<video src={post.asset.url} autoPlay muted loop playsInline />
+					) : (
+						<img
+						src={post.asset.url}
+						alt={post.asset.alt} />
+					) }
 				</figure>
 			);
 		} else {
@@ -357,7 +378,8 @@ export default function Edit(props) {
 						label: 'Overlay',
 						hasColorsOrGradients: true,
 						disableCustomColors: false,
-						colorValue: attributes.overlayColor,
+						colorValue: isGradient( attributes.overlayColor ) ? undefined : attributes.overlayColor,
+						gradientValue: isGradient( attributes.overlayColor ) ? attributes.overlayColor : undefined,
 						onColorChange: ( color ) => setOverlayColor( color, 'color' ),
 						onGradientChange: ( color ) => setOverlayColor( color, 'gradient' )
 					}
@@ -374,7 +396,6 @@ export default function Edit(props) {
 				max={100}
 				min={0}
 				onChange={( value ) => {
-					console.log(value);
 					setAttributes({
 						overlayOpacity: value + ""
 					});

@@ -21,7 +21,7 @@ $heading = in_array( $attributes['heading'] ?? 'h3', ['h1','h2','h3','h4','h5','
 		<div class="text">
 			<?php if( isset( $attributes['title'] ) && isset( $attributes['href'] ) ): ?>
 			<<?php echo $heading ?> class="title">
-				<a href="<?php echo esc_url( $attributes['href'] ); ?>" class="link"><?php echo esc_html( $attributes['title'] ); ?></a>
+				<a href="<?php echo esc_url( $attributes['href'] ); ?>" class="link"<?php echo flair_link_target( $attributes ); ?>><?php echo flair_inline_text( $attributes['title'] ); ?></a>
 			</<?php echo $heading ?>>
 			<?php else: ?>
 				<div class="flair-warning"><p><strong>Warning:</strong> this block is missing a title and link.</p></div>
@@ -32,18 +32,18 @@ $heading = in_array( $attributes['heading'] ?? 'h3', ['h1','h2','h3','h4','h5','
 			// The card's body, as inner blocks, laid straight into .text --
 			// the card's styles space its children. Cards from before 2.3.0
 			// have none until they're next edited, and show their fields below.
-			echo wp_kses_post( $args['content'] );
+			echo $args['content'];
 			?>
 			<?php else: ?>
 
 			<?php if( ! empty( $attributes['excerpt'] ) ): ?>
-			<p class="excerpt"><?php echo esc_html( $attributes['excerpt'] ); ?></p>
+			<p class="excerpt"><?php echo flair_inline_text( $attributes['excerpt'] ); ?></p>
 			<?php endif; ?>
 			<?php if( isset( $attributes['attribution'] ) && ! empty( trim( $attributes['attribution'] ) ) ): ?>
-			<small class="attribution"><?php echo esc_html( $attributes['attribution'] ); ?></small>
+			<small class="attribution"><?php echo flair_inline_text( $attributes['attribution'] ); ?></small>
 			<?php endif; ?>
 			<?php if( isset( $attributes['button'] ) && ! empty( trim( $attributes['button'] ) ) ): ?>
-			<p class="button"><?php echo esc_html( $attributes['button'] ); ?></p>
+			<p class="button"><?php echo flair_inline_text( $attributes['button'] ); ?></p>
 			<?php endif; ?>
 
 			<?php endif; ?>

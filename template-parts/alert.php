@@ -35,7 +35,7 @@ if ( $dismissible ) {
 ?>
 <div <?php echo get_block_wrapper_attributes( $wrapper_attributes ); ?>>
 	<div class="flair-alert">
-		<?php echo wp_kses_post( $args['content'] ); ?>
+		<?php echo $args['content']; ?>
 	</div>
 	<?php if ( $dismissible ) : ?>
 	<button class="flair-alert-close" type="button" aria-label="<?php esc_attr_e( 'Dismiss', 'flair' ); ?>">

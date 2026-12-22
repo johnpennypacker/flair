@@ -11,5 +11,5 @@ $classes = ['flair-layer'];
 
 ?>
 <div <?php echo get_block_wrapper_attributes(['class' => implode(' ', $classes)]); ?>>
-	<?php echo wp_kses_post( $args['content'] ); ?>
+	<?php echo $args['content']; ?>
 </div>

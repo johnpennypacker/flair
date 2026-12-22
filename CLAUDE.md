@@ -7,7 +7,7 @@ Guidance for Claude Code (and humans) working in this repository.
 **Flair** is a WordPress plugin ("Fanciful add-ons. Take two.") that ships a
 collection of custom Gutenberg blocks plus several block *variations* and
 *enhancements* that decorate WordPress core blocks. Author: John Pennypacker.
-Current version: `2.3.0`. Requires WP 6.7+, PHP 7.4+.
+Current version: `2.3.1`. Requires WP 6.7+, PHP 7.4+.
 
 ## Build & tooling
 
@@ -84,16 +84,20 @@ records the findings it came from.
 
 ## Conventions
 
-- **Escaping**: text → `esc_html`, URLs → `esc_url`, attributes → `esc_attr`,
-  inner block content → `wp_kses_post`. Keep this up in every template.
-  **One deliberate exception**: `template-parts/modal.php` echoes `$args['content']`
-  unfiltered. `wp_kses_post()` strips `<iframe>`, `<form>`, `<input>` and `<select>`,
-  which is every video embed and every form — i.e. most of what a modal is *for*.
+- **Escaping**: URLs → `esc_url`, attributes → `esc_attr`, plain text →
+  `esc_html`. A short field typed into a RichText (a title, a metric's number)
+  → `flair_inline_text()`, which keeps the bold, italic and so on that the
+  field's `allowedFormats` offers and strips the rest. Links that offer "Open in
+  new tab" print `flair_link_target()`.
+  **Inner block content is echoed as it is**: `echo $args['content']`, in every
+  template. `wp_kses_post()` strips `<iframe>`, `<form>`, `<input>` and
+  `<select>`, so it removes every video embed and every form.
   (Measured: it reduces a YouTube iframe plus a subscribe form to the single
   character `a`.) The content is inner-block HTML WordPress has already rendered,
   and post content was kses-filtered *on save* for any user without
   `unfiltered_html`, so re-filtering at render time adds no protection. Core's own
-  dynamic blocks echo `$content` directly for the same reason. Don't "fix" this.
+  dynamic blocks echo `$content` directly for the same reason. Blocks nest, so one
+  template that filters its content strips the embeds from everything inside it.
 - **Dynamic HTML tag names** (headings, wrapper elements) are validated against
   an allow-list before being echoed — preserve that (`in_array($x, ['h1'..'h6'], true)`).
 - Wrapper attributes come from `get_block_wrapper_attributes([...])`.

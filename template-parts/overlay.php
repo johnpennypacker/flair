@@ -12,9 +12,9 @@ if( isset( $attributes['aspect'] ) ) {
 
 $overlay_styles = [];
 
-// Allow only safe CSS color tokens (hex, rg(a)/hsl(a)/named)
-if( ! empty( $attributes['overlayColor'] ) && preg_match( '/^(#[0-9a-fA-F]{3,8}|[a-zA-Z]+|(?:rgb|rgba|hsl|hsla)\([0-9.,%\s\/]+\))$/', trim( $attributes['overlayColor'] ) ) ) {
-	$overlay_styles[] = '--overlay-color: ' . trim( $attributes['overlayColor'] );
+$overlay_background = flair_overlay_background( $attributes['overlayColor'] ?? '' );
+if( '' !== $overlay_background ) {
+	$overlay_styles[] = '--overlay-color: ' . $overlay_background;
 }
 
 // Opacity is a plain number between 0 and 1.
@@ -41,19 +41,19 @@ $heading = in_array( $attributes['heading'] ?? 'h3', ['h1','h2','h3','h4','h5','
 		<div class="text">
 
 			<?php if( ! empty( $attributes['eyebrow'] ) ): ?>
-			<div class="flair-eyebrow"><?php echo esc_html( $attributes['eyebrow'] ); ?></div>
+			<div class="flair-eyebrow"><?php echo flair_inline_text( $attributes['eyebrow'] ); ?></div>
 			<?php endif; ?>
 
 			<?php if( isset( $attributes['title'] ) && isset( $attributes['href'] ) ): ?>
 			<<?php echo $heading ?> class="title">
-				<a href="<?php echo esc_url( $attributes['href'] ); ?>" class="link"><?php echo esc_html( $attributes['title'] ); ?></a>
+				<a href="<?php echo esc_url( $attributes['href'] ); ?>" class="link"<?php echo flair_link_target( $attributes ); ?>><?php echo flair_inline_text( $attributes['title'] ); ?></a>
 			</<?php echo $heading ?>>
 			<?php else: ?>
 				<div class="flair-warning"><p><strong>Warning:</strong> overlay is missing a title and link.</p></div>
 			<?php endif; ?>
 
 			<?php if( ! empty( $args['content'] ) ): ?>
-			<div class="misc"><?php echo wp_kses_post( $args['content'] ); ?></div>
+			<div class="misc"><?php echo $args['content']; ?></div>
 			<?php endif; ?>
 
 		</div>
@@ -62,12 +62,19 @@ $heading = in_array( $attributes['heading'] ?? 'h3', ['h1','h2','h3','h4','h5','
 			<?php
 			// Attachments get a srcset, same as the card; a lazy-loaded one also gets sizes="auto".
 			$image = '';
-			if( ! empty( $attributes['asset']['id'] ) ) {
+			$is_video = ! empty( $attributes['asset']['url'] ) && flair_asset_is_video( $attributes['asset'] );
+			if( ! $is_video && ! empty( $attributes['asset']['id'] ) ) {
 				$image = wp_get_attachment_image( (int) $attributes['asset']['id'], 'large', false, [
 					'alt' => $attributes['asset']['alt'] ?? '',
 				] );
 			}
-			if( $image ) {
+			if( $is_video ) {
+				// Decoration, like a Cover block's video: silent and looping.
+				// flair.js holds it still for anyone who prefers less motion.
+				?>
+				<video src="<?php echo esc_url( $attributes['asset']['url'] ); ?>" autoplay muted loop playsinline<?php if( ! empty( $attributes['asset']['alt'] ) ) echo ' aria-label="' . esc_attr( $attributes['asset']['alt'] ) . '"'; ?>></video>
+				<?php
+			} elseif( $image ) {
 				echo $image;
 			} elseif( ! empty( $attributes['asset']['url'] ) ) {
 				?>

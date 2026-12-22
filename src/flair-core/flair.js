@@ -27,9 +27,25 @@
 		}
 
 		initEntrances();
+		stillVideos();
 
 		// setInterval(changeRando, 1000);
 
+	}
+
+	/**
+	 * Overlay videos start on their own, which isn't for anyone who's asked
+	 * their device for less motion. They get the first frame instead.
+	 */
+	function stillVideos() {
+		if ( ! window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+			return;
+		}
+		document.querySelectorAll( '.flair-overlay > .media video' ).forEach( function( video ) {
+			video.autoplay = false;
+			video.pause();
+			video.currentTime = 0;
+		} );
 	}
 
 	/**
@@ -309,7 +325,7 @@
 
 	const BLOCKS = '.flair-card, .flair-overlay';
 	// Things that handle their own clicks and must be left alone.
-	const INTERACTIVE = 'a, button, input, select, textarea, label, summary, [role="button"], [role="link"]';
+	const INTERACTIVE = 'a, button, input, select, textarea, label, summary, video, audio, [role="button"], [role="link"]';
 
 	function linkFor( target ) {
 		const block = target.closest ? target.closest( BLOCKS ) : null;

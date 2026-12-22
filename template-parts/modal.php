@@ -49,14 +49,9 @@ if ( '' !== $label ) {
 	<div class="flair-modal-content">
 		<?php
 		/*
-		 * Deliberately NOT wp_kses_post(), unlike the other flair templates.
-		 *
-		 * $content here is inner-block HTML that WordPress has already rendered
-		 * from post content, which kses filtered on save for any user without
-		 * `unfiltered_html`. Re-filtering it at render time adds no protection and
-		 * silently destroys the two things modals exist for: wp_kses_post() strips
-		 * <iframe> (every video embed) and <form>/<input>/<select> (every form).
-		 * Core's own dynamic blocks echo $content directly for the same reason.
+		 * Deliberately not wp_kses_post(): it strips <iframe> (every video embed)
+		 * and <form>/<input>/<select> (every form). The same goes for every
+		 * flair template that prints inner blocks.
 		 *
 		 * @see CLAUDE.md — "Escaping"
 		 */

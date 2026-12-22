@@ -5,6 +5,32 @@ All notable changes to the **Flair** plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.1]
+
+### Fixed
+- **Open in new tab** now works on cards, overlays, metrics and multibuttons.
+  The setting was offered, but had no effect.
+- Bold, italic and the other formatting offered in titles, eyebrows, dates,
+  metrics and multibutton options shows on the page, instead of printing its
+  HTML tags.
+- Overlays show the videos and gradients the editor lets you choose. Videos
+  play silently and loop, and stay on their first frame for visitors who prefer
+  reduced motion.
+- Videos, forms and other embeds are no longer removed from blocks inside
+  alerts, boxouts, cards, carousels, milestones, overlays, stacks and tabs.
+  Covers inside them keep their focal point, which was being removed too.
+- The `faq` and `arrow-l` icons are drawn in one color. Parts of them were
+  white, so they disappeared on light backgrounds.
+
+### Theme authors
+- An overlay's `.media` can hold a `<video>`. A theme that positions
+  `.flair-overlay .media img` should do the same for `video`.
+- Italics in a metric's number are an `<em>` inside the number's own `<em>`, so
+  style the number with `.flair-metric > em`.
+- Template overrides need `flair_link_target()` and `flair_inline_text()` to
+  pick up the first two fixes, and should print `$args['content']` without
+  `wp_kses_post()`.
+
 ## [2.3.0]
 
 ### Added

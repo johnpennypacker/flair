@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "flair/multibutton-button",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "title": "Multibutton Button",
   "category": "flair",
   "description": "The individual buttons that go inside a multibutton.",
@@ -24,6 +24,9 @@
     "href": {
       "type": "string",
       "default": "#"
+    },
+    "target": {
+      "type": "string"
     },
     "text": {
       "type": "string"

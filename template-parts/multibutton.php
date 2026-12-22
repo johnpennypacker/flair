@@ -21,7 +21,7 @@
 				<a href="#" class="action button"> </a>
 			</div>
 			<div class="options" tabindex="0">
-				<?php echo wp_kses_post( $args['content'] ); ?>
+				<?php echo $args['content']; ?>
 			</div>
 		</div>
 	</div>

@@ -12,5 +12,5 @@
 ?>
 
 <?php if( isset( $attributes['text'] ) ): ?>
-<a <?php echo $wrapper_attributes; ?> tab-index="-1" href="<?php echo esc_url( $attributes['href'] ?? '#' ); ?>"><?php echo esc_html( $attributes['text'] ); ?></a>
+<a <?php echo $wrapper_attributes; ?> href="<?php echo esc_url( $attributes['href'] ?? '#' ); ?>"<?php echo flair_link_target( $attributes ); ?>><?php echo flair_inline_text( $attributes['text'] ); ?></a>
 <?php endif; ?>

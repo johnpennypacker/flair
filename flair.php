@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Flair
  * Description:       Fanciful add-ons.  Take two.
- * Version:           2.3.0
+ * Version:           2.3.1
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            John Pennypacker
@@ -203,6 +203,10 @@ function flair_post_source_attributes( $attributes, $block ) {
 
 	$attributes['href'] = get_permalink( $post );
 
+	// "Open in new tab" belonged to the typed link. The editor doesn't offer it
+	// for a post's link, so it doesn't carry over unseen.
+	unset( $attributes['target'] );
+
 	$image_id = get_post_thumbnail_id( $post );
 	if ( $image_id ) {
 		$attributes['asset'] = [
@@ -281,6 +285,79 @@ function flair_change_tag_name( $node, $name ) {
 	}
 	$node->parentNode->replaceChild($newnode, $node);
 	return $newnode;
+}
+
+/**
+ * The attributes that open a block's link in a new tab, when its author asked.
+ *
+ * @param array $attributes the block attributes
+ * @return string ` target="_blank" rel="noopener"`, or nothing
+ */
+function flair_link_target( $attributes ) {
+	return '_blank' === ( $attributes['target'] ?? '' ) ? ' target="_blank" rel="noopener"' : '';
+}
+
+/**
+ * Escape a block's short text field, such as a title, keeping the inline
+ * formatting its RichText offers. Anything else is stripped, links included:
+ * most of these fields sit inside a link already.
+ *
+ * Keep the list in step with `allowedFormats` in the blocks' edit.js files.
+ *
+ * @param string $text the attribute, as RichText saved it
+ * @return string HTML that's safe to print
+ */
+function flair_inline_text( $text ) {
+	return wp_kses( (string) $text, [
+		'strong' => [],
+		'b'      => [],
+		'em'     => [],
+		'i'      => [],
+		'sub'    => [],
+		'sup'    => [],
+		's'      => [],
+	] );
+}
+
+/**
+ * Whether a block's media is a video.
+ *
+ * An attachment says so itself. Without one, the file's extension decides,
+ * which is what `isVideo()` in the overlay's `edit.js` goes by.
+ *
+ * @param array $asset the asset attribute
+ * @return bool
+ */
+function flair_asset_is_video( $asset ) {
+	if ( ! empty( $asset['id'] ) && get_post( (int) $asset['id'] ) ) {
+		return wp_attachment_is( 'video', (int) $asset['id'] );
+	}
+	$path = wp_parse_url( $asset['url'] ?? '', PHP_URL_PATH );
+	$type = $path ? wp_check_filetype( $path )['type'] : '';
+	return $type && 0 === strpos( $type, 'video/' );
+}
+
+/**
+ * Check an overlay's colour or gradient before it goes into a style attribute.
+ *
+ * @param mixed $value the overlayColor attribute
+ * @return string the value, or nothing if it isn't one
+ */
+function flair_overlay_background( $value ) {
+	$value = is_string( $value ) ? trim( $value ) : '';
+
+	// hex, named, rgb(a), hsl(a)
+	if ( preg_match( '/^(#[0-9a-fA-F]{3,8}|[a-zA-Z]+|(?:rgb|rgba|hsl|hsla)\([0-9.,%\s\/]+\))$/', $value ) ) {
+		return $value;
+	}
+
+	// A gradient: its stops can hold colour functions and var(), but nothing
+	// that could end the declaration or fetch a file.
+	if ( preg_match( '/^(?:repeating-)?(?:linear|radial|conic)-gradient\([a-zA-Z0-9#.,%()\s\/+*-]+\)$/', $value ) && false === stripos( $value, 'url(' ) ) {
+		return $value;
+	}
+
+	return '';
 }
 
 /**

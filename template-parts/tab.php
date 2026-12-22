@@ -16,5 +16,5 @@ if ( ! empty( $id ) ) {
 	<?php if ( ! empty( $attributes['label'] ) ) : ?>
 	<h3 class="flair-tab-label"><?php echo wp_kses_post( $attributes['label'] ); ?></h3>
 	<?php endif; ?>
-	<?php echo wp_kses_post( $args['content'] ); ?>
+	<?php echo $args['content']; ?>
 </section>

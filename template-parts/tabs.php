@@ -31,5 +31,5 @@ foreach ( (array) $block->parsed_block['innerBlocks'] as $inner_block ) {
 		<li><a href="#<?php echo esc_attr( $tab['id'] ); ?>"><?php echo wp_kses_post( $tab['label'] ); ?></a></li>
 	<?php endforeach; ?>
 	</ul>
-	<?php echo wp_kses_post( $args['content'] ); ?>
+	<?php echo $args['content']; ?>
 </div>

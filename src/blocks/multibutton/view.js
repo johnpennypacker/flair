@@ -105,6 +105,8 @@
 		var t = mb.querySelector(".action");
 
 		t.href = el.href;
+		t.target = el.target;
+		t.rel = el.rel;
 		t.innerHTML = el.innerHTML;
 
 		clearSelected(mb);
@@ -120,10 +122,11 @@
 	 * event handler wapper class for selectOption()
 	 */
 	function selectOptionHandler(event) {
-		if( event.target.href == window.location.href ) { // don't follow a link to the page we're already on
+		// currentTarget, since formatted text puts an element inside the link
+		if( event.currentTarget.href == window.location.href ) { // don't follow a link to the page we're already on
 			event.preventDefault();
 		}
-		selectOption(event.target);
+		selectOption(event.currentTarget);
 	}
 
 	/**
