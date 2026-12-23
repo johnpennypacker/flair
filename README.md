@@ -3,7 +3,7 @@
 Fanciful add-ons for the block editor: a set of custom blocks plus enhancements
 for core blocks.
 
-- **Version:** 2.4.0
+- **Version:** 2.5.0
 - **Requires:** WordPress 6.7+, PHP 7.4+
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
@@ -12,9 +12,9 @@ directory.
 
 ## What's included
 
-**Custom blocks:** alert, boxout, card, carousel (with carousel slide), eyebrow,
-layer, metric, milestone, modal, multibutton (with multibutton button), overlay,
-sidler, stack, and tabs (with tab).
+**Custom blocks:** alert, boxout, card, carousel (with carousel slide),
+composition (with layer), eyebrow, metric, milestone, modal, multibutton (with
+multibutton button), overlay, sidler, and tabs (with tab).
 
 **Core-block enhancements and variations:** fadie, fixie, iconic, kinetic, and
 zoomer, which decorate WordPress's own blocks.

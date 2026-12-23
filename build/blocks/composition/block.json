@@ -1,0 +1,138 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "flair/composition",
+  "version": "2.5.0",
+  "title": "Composition",
+  "category": "flair",
+  "allowedBlocks": [
+    "flair/layer"
+  ],
+  "description": "Overlap images, text and other blocks on purpose, with optional motion.",
+  "keywords": [
+    "stack",
+    "collage",
+    "layers",
+    "overlap",
+    "parallax"
+  ],
+  "attributes": {
+    "shape": {
+      "type": "string",
+      "enum": [
+        "3-2",
+        "16-9",
+        "1-1",
+        "2-3",
+        "auto"
+      ],
+      "default": "3-2"
+    },
+    "edges": {
+      "type": "string",
+      "enum": [
+        "crop",
+        "visible"
+      ],
+      "default": "crop"
+    },
+    "motion": {
+      "type": "string",
+      "enum": [
+        "none",
+        "scroll",
+        "mouse",
+        "settle"
+      ],
+      "default": "none"
+    },
+    "strength": {
+      "type": "string",
+      "enum": [
+        "subtle",
+        "medium",
+        "strong"
+      ],
+      "default": "medium"
+    },
+    "unstackOnMobile": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "providesContext": {
+    "flair/compositionMotion": "motion"
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "color": {
+      "background": true,
+      "gradients": true,
+      "text": true
+    },
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "example": {
+    "innerBlocks": [
+      {
+        "name": "flair/layer",
+        "attributes": {
+          "position": "top left",
+          "width": 75
+        },
+        "innerBlocks": [
+          {
+            "name": "core/image",
+            "attributes": {
+              "url": "https://pd.w.org/2026/03/36669bbe96800c4c4.81439497-768x960.jpg",
+              "aspectRatio": "3/2",
+              "scale": "cover"
+            }
+          }
+        ]
+      },
+      {
+        "name": "flair/layer",
+        "attributes": {
+          "position": "bottom right",
+          "width": 50,
+          "style": {
+            "color": {
+              "background": "#ffffff",
+              "text": "#1e1e1e"
+            },
+            "spacing": {
+              "padding": {
+                "top": "1.5rem",
+                "right": "1.5rem",
+                "bottom": "1.5rem",
+                "left": "1.5rem"
+              }
+            }
+          }
+        },
+        "innerBlocks": [
+          {
+            "name": "core/paragraph",
+            "attributes": {
+              "content": "Faciamo così"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "textdomain": "flair",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

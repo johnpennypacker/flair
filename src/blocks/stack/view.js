@@ -20,7 +20,7 @@
 
 	function watchMouse(e) {
         var el = e.target.closest('.flair-stack');
-		var elRect = e.target.getBoundingClientRect();
+		var elRect = el.getBoundingClientRect();
 		var x = e.clientX - elRect.left;
 		var y = e.clientY - elRect.top;
 		el.style.setProperty( "--mouse-pos-x", x );

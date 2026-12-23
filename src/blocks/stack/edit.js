@@ -6,16 +6,20 @@
 import { __ } from '@wordpress/i18n';
 
 import {
+	BlockControls,
 	ButtonBlockAppender,
 	InnerBlocks,
-	InspectorControls
+	store as blockEditorStore
 } from '@wordpress/block-editor';
 
+import { switchToBlockType } from '@wordpress/blocks';
+
 import {
-	PanelBody,
-	PanelRow,
-	SelectControl
+	ToolbarButton,
+	ToolbarGroup
 } from '@wordpress/components';
+
+import { useDispatch, useSelect } from '@wordpress/data';
 
 
 /**
@@ -50,7 +54,13 @@ const calculateClassName = () => {
  */
 export default function Edit(props) {
 
-	const { attributes, setAttributes, isSelected } = props;
+	// Composition replaced this block. Stacks already on a page keep working.
+	const { replaceBlocks } = useDispatch( blockEditorStore );
+	const { getBlock } = useSelect( blockEditorStore );
+	const convert = () => replaceBlocks(
+		props.clientId,
+		switchToBlockType( getBlock( props.clientId ), 'flair/composition' )
+	);
 
 	const STACK_TEMPLATE = [
 		[ 'flair/layer', {} ],
@@ -60,6 +70,13 @@ export default function Edit(props) {
 
 	return (
 		<>
+			<BlockControls>
+				<ToolbarGroup>
+					<ToolbarButton onClick={ convert }>
+						{ __( 'Convert to Composition', 'flair' ) }
+					</ToolbarButton>
+				</ToolbarGroup>
+			</BlockControls>
 			<div { ...useBlockProps({ className:calculateClassName() }) }>
 				<div class="flair-stack">
 					<InnerBlocks

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Flair
  * Description:       Fanciful add-ons.  Take two.
- * Version:           2.4.0
+ * Version:           2.5.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            John Pennypacker
@@ -382,4 +382,53 @@ function flair_focal_point_position( $point ) {
 	$x = $percent( is_array( $point ) && isset( $point['x'] ) ? $point['x'] : null );
 	$y = $percent( is_array( $point ) && isset( $point['y'] ) ? $point['y'] : null );
 	return $x . '% ' . $y . '%';
+}
+
+/**
+ * A layer's settings as class names and custom properties.
+ *
+ * Numbers are cast and clamped, and the position is checked against the nine
+ * there are, so nothing hand-edited in the block markup reaches the style
+ * attribute. `layerPlacement()` in the layer's `placement.js` does the same for
+ * the editor.
+ *
+ * @param array $attributes the layer's attributes
+ * @return array { classes: string[], style: string }
+ */
+function flair_layer_placement( $attributes ) {
+	$number = function( $name, $min, $max, $fallback ) use ( $attributes ) {
+		$value = $attributes[ $name ] ?? null;
+		return is_numeric( $value ) ? min( max( (float) $value, $min ), $max ) : $fallback;
+	};
+
+	$style = [];
+	$depth = (string) ( $attributes['depth'] ?? 'auto' );
+	if ( in_array( $depth, [ '0', '1', '2', '3' ], true ) ) {
+		$style[] = '--flair-depth:' . $depth;
+	}
+	if ( 'fill' === ( $attributes['placement'] ?? 'place' ) ) {
+		return [ 'classes' => [ 'is-fill' ], 'style' => implode( ';', $style ) ];
+	}
+
+	$position = $attributes['position'] ?? '';
+	if ( ! is_string( $position ) || ! preg_match( '/^(top|center|bottom) (left|center|right)$/D', $position ) ) {
+		$position = 'center center';
+	}
+
+	$style[] = '--flair-layer-width:' . $number( 'width', 10, 100, 60 ) . '%';
+	foreach ( [ 'x' => 'offsetX', 'y' => 'offsetY' ] as $axis => $name ) {
+		$offset = $number( $name, -50, 50, 0 );
+		if ( $offset ) {
+			$style[] = "--flair-layer-$axis:$offset%";
+		}
+	}
+	$rotation = $number( 'rotation', -15, 15, 0 );
+	if ( $rotation ) {
+		$style[] = '--flair-layer-rotate:' . $rotation . 'deg';
+	}
+
+	return [
+		'classes' => [ 'is-position-' . str_replace( ' ', '-', $position ) ],
+		'style'   => implode( ';', $style ),
+	];
 }

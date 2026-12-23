@@ -5,7 +5,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/alert',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Alert',
 		'category' => 'flair',
 		'description' => 'A notice or banner, optionally dismissible by the visitor.',
@@ -71,7 +71,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/boxout',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Boxout',
 		'category' => 'flair',
 		'description' => 'Display related content',
@@ -132,7 +132,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/card',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Card',
 		'category' => 'flair',
 		'usesContext' => array(
@@ -256,7 +256,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/carousel',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Carousel',
 		'category' => 'flair',
 		'description' => 'A slider.',
@@ -302,7 +302,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/carousel-slide',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Carousel slide',
 		'category' => 'flair',
 		'description' => 'The individual slides within a carousel.',
@@ -330,11 +330,149 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'render' => 'file:./render.php'
 	),
+	'composition' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'flair/composition',
+		'version' => '2.5.0',
+		'title' => 'Composition',
+		'category' => 'flair',
+		'allowedBlocks' => array(
+			'flair/layer'
+		),
+		'description' => 'Overlap images, text and other blocks on purpose, with optional motion.',
+		'keywords' => array(
+			'stack',
+			'collage',
+			'layers',
+			'overlap',
+			'parallax'
+		),
+		'attributes' => array(
+			'shape' => array(
+				'type' => 'string',
+				'enum' => array(
+					'3-2',
+					'16-9',
+					'1-1',
+					'2-3',
+					'auto'
+				),
+				'default' => '3-2'
+			),
+			'edges' => array(
+				'type' => 'string',
+				'enum' => array(
+					'crop',
+					'visible'
+				),
+				'default' => 'crop'
+			),
+			'motion' => array(
+				'type' => 'string',
+				'enum' => array(
+					'none',
+					'scroll',
+					'mouse',
+					'settle'
+				),
+				'default' => 'none'
+			),
+			'strength' => array(
+				'type' => 'string',
+				'enum' => array(
+					'subtle',
+					'medium',
+					'strong'
+				),
+				'default' => 'medium'
+			),
+			'unstackOnMobile' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'providesContext' => array(
+			'flair/compositionMotion' => 'motion'
+		),
+		'supports' => array(
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'color' => array(
+				'background' => true,
+				'gradients' => true,
+				'text' => true
+			),
+			'html' => false,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true
+			)
+		),
+		'example' => array(
+			'innerBlocks' => array(
+				array(
+					'name' => 'flair/layer',
+					'attributes' => array(
+						'position' => 'top left',
+						'width' => 75
+					),
+					'innerBlocks' => array(
+						array(
+							'name' => 'core/image',
+							'attributes' => array(
+								'url' => 'https://pd.w.org/2026/03/36669bbe96800c4c4.81439497-768x960.jpg',
+								'aspectRatio' => '3/2',
+								'scale' => 'cover'
+							)
+						)
+					)
+				),
+				array(
+					'name' => 'flair/layer',
+					'attributes' => array(
+						'position' => 'bottom right',
+						'width' => 50,
+						'style' => array(
+							'color' => array(
+								'background' => '#ffffff',
+								'text' => '#1e1e1e'
+							),
+							'spacing' => array(
+								'padding' => array(
+									'top' => '1.5rem',
+									'right' => '1.5rem',
+									'bottom' => '1.5rem',
+									'left' => '1.5rem'
+								)
+							)
+						)
+					),
+					'innerBlocks' => array(
+						array(
+							'name' => 'core/paragraph',
+							'attributes' => array(
+								'content' => 'Faciamo così'
+							)
+						)
+					)
+				)
+			)
+		),
+		'textdomain' => 'flair',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php',
+		'viewScript' => 'file:./view.js'
+	),
 	'eyebrow' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/eyebrow',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Eyebrow',
 		'category' => 'flair',
 		'description' => 'Creates a pre-header, kicker, or overline',
@@ -386,30 +524,92 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/layer',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Layer',
 		'category' => 'flair',
-		'description' => 'A layer of content within a stack.',
-		'example' => array(
-			
-		),
+		'description' => 'One layer of a composition. Later layers are in front.',
 		'parent' => array(
+			'flair/composition',
 			'flair/stack'
 		),
+		'usesContext' => array(
+			'flair/compositionMotion'
+		),
+		'attributes' => array(
+			'placement' => array(
+				'type' => 'string',
+				'enum' => array(
+					'place',
+					'fill'
+				),
+				'default' => 'place'
+			),
+			'position' => array(
+				'type' => 'string',
+				'default' => 'center center'
+			),
+			'width' => array(
+				'type' => 'number',
+				'default' => 60
+			),
+			'offsetX' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'offsetY' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'rotation' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'depth' => array(
+				'type' => 'string',
+				'enum' => array(
+					'auto',
+					'0',
+					'1',
+					'2',
+					'3'
+				),
+				'default' => 'auto'
+			)
+		),
 		'supports' => array(
-			'html' => false
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'color' => array(
+				'background' => true,
+				'gradients' => true,
+				'text' => true
+			),
+			'html' => false,
+			'layout' => array(
+				'allowEditing' => false,
+				'default' => array(
+					'type' => 'default'
+				)
+			),
+			'shadow' => true,
+			'spacing' => array(
+				'padding' => true
+			)
 		),
 		'textdomain' => 'flair',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
-		'render' => 'file:./render.php',
-		'viewScript' => 'file:./view.js'
+		'render' => 'file:./render.php'
 	),
 	'metric' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/metric',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Metric',
 		'category' => 'flair',
 		'description' => 'Display stats in style',
@@ -482,7 +682,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/milestone',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Milestone',
 		'category' => 'flair',
 		'description' => 'Creates an entry on a timeline',
@@ -533,7 +733,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/modal',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Modal',
 		'category' => 'flair',
 		'description' => 'Content that opens in a dialog when a link or button pointing at it is clicked.',
@@ -598,7 +798,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/multibutton',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Multibutton',
 		'category' => 'flair',
 		'description' => 'A hybrid button/dropdown.',
@@ -651,7 +851,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/multibutton-button',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Multibutton Button',
 		'category' => 'flair',
 		'description' => 'The individual buttons that go inside a multibutton.',
@@ -692,7 +892,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/overlay',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Overlay',
 		'category' => 'flair',
 		'usesContext' => array(
@@ -817,7 +1017,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/sidler',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Sidler',
 		'category' => 'flair',
 		'icon' => 'smiley',
@@ -862,19 +1062,17 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/stack',
-		'version' => '2.4.0',
-		'title' => 'Stack',
+		'version' => '2.5.0',
+		'title' => 'Stack (old)',
 		'category' => 'flair',
 		'allowedBlocks' => array(
 			'flair/layer'
 		),
-		'description' => 'A stack of content.',
-		'example' => array(
-			
-		),
+		'description' => 'Replaced by Composition. Convert this block to get its settings.',
 		'supports' => array(
 			'align' => true,
-			'html' => false
+			'html' => false,
+			'inserter' => false
 		),
 		'textdomain' => 'flair',
 		'editorScript' => 'file:./index.js',
@@ -887,7 +1085,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/tab',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Tab',
 		'category' => 'flair',
 		'description' => 'An individual tab and its panel within a tabs block.',
@@ -926,7 +1124,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'flair/tabs',
-		'version' => '2.4.0',
+		'version' => '2.5.0',
 		'title' => 'Tabs',
 		'category' => 'flair',
 		'description' => 'An accessible tabbed interface.',

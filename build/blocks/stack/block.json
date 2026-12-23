@@ -2,17 +2,17 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "flair/stack",
-  "version": "2.4.0",
-  "title": "Stack",
+  "version": "2.5.0",
+  "title": "Stack (old)",
   "category": "flair",
   "allowedBlocks": [
     "flair/layer"
   ],
-  "description": "A stack of content.",
-  "example": {},
+  "description": "Replaced by Composition. Convert this block to get its settings.",
   "supports": {
     "align": true,
-    "html": false
+    "html": false,
+    "inserter": false
   },
   "textdomain": "flair",
   "editorScript": "file:./index.js",

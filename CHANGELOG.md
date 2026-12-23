@@ -5,6 +5,32 @@ All notable changes to the **Flair** plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.0]
+
+### Added
+- **Composition**, a block for overlapping images, text and other blocks. It
+  replaces Stack, whose name clashed with WordPress's own Stack block.
+  - Each layer can fill the composition or sit at one of nine positions, with
+    its own width, nudge, rotation, colors, padding, border and shadow.
+  - It starts from a layout: photo collage, photo with a caption card, headline
+    over a photo, depth scene, or blank.
+  - Motion is optional: drift on scroll, follow the mouse, or slide into place.
+    It respects a device's reduced motion setting.
+  - Layers can unstack on phones.
+
+### Changed
+- Stack is no longer in the inserter. Stacks already on a page keep working, and
+  their toolbar has a **Convert to Composition** button.
+
+### Fixed
+- A stack's layers no longer jump when the mouse crosses from one to another.
+- Layers no longer write a message to the browser console.
+
+### Theme authors
+- `composition.php` is a new template. `layer.php` now prints the layer's
+  placement, so a theme's copy of it needs `flair_layer_placement()` to work in
+  a composition.
+
 ## [2.4.0]
 
 ### Added

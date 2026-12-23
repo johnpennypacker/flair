@@ -159,6 +159,25 @@ Clicks that land on the prose are picked up by a delegated handler in
 `flair-core/flair.js`, which stands aside for real controls, for an active
 selection, and for modifier clicks.
 
+### A composition's layers
+
+`.flair-layer` has to be a direct child of `.flair-composition`, which is a
+one-cell grid they all share. Placement arrives as custom properties set inline
+by `layer.php` (`--flair-layer-width`, `-x`, `-y`, `-rotate`, and `--flair-depth`).
+If you copy that template, keep its call to `flair_layer_placement()`.
+
+Layers move with `translate` and turn with `rotate`, so `transform` is yours. To
+change how far they travel, set `--flair-composition-travel`:
+
+```css
+.flair-composition-wrapper.strength-strong > .flair-composition {
+	--flair-composition-travel: 3rem;
+}
+```
+
+Keep `overflow: clip` on a cropped composition. `hidden` would cut off text that
+should make it taller.
+
 ### The multibutton toggle
 
 Three things are coupled, and it is not obvious:

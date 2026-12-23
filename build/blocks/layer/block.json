@@ -2,20 +2,84 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "flair/layer",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "title": "Layer",
   "category": "flair",
-  "description": "A layer of content within a stack.",
-  "example": {},
+  "description": "One layer of a composition. Later layers are in front.",
   "parent": [
+    "flair/composition",
     "flair/stack"
   ],
+  "usesContext": [
+    "flair/compositionMotion"
+  ],
+  "attributes": {
+    "placement": {
+      "type": "string",
+      "enum": [
+        "place",
+        "fill"
+      ],
+      "default": "place"
+    },
+    "position": {
+      "type": "string",
+      "default": "center center"
+    },
+    "width": {
+      "type": "number",
+      "default": 60
+    },
+    "offsetX": {
+      "type": "number",
+      "default": 0
+    },
+    "offsetY": {
+      "type": "number",
+      "default": 0
+    },
+    "rotation": {
+      "type": "number",
+      "default": 0
+    },
+    "depth": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "default": "auto"
+    }
+  },
   "supports": {
-    "html": false
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "color": {
+      "background": true,
+      "gradients": true,
+      "text": true
+    },
+    "html": false,
+    "layout": {
+      "allowEditing": false,
+      "default": {
+        "type": "default"
+      }
+    },
+    "shadow": true,
+    "spacing": {
+      "padding": true
+    }
   },
   "textdomain": "flair",
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
-  "render": "file:./render.php",
-  "viewScript": "file:./view.js"
+  "render": "file:./render.php"
 }

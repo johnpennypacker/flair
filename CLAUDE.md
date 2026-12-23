@@ -7,7 +7,7 @@ Guidance for Claude Code (and humans) working in this repository.
 **Flair** is a WordPress plugin ("Fanciful add-ons. Take two.") that ships a
 collection of custom Gutenberg blocks plus several block *variations* and
 *enhancements* that decorate WordPress core blocks. Author: John Pennypacker.
-Current version: `2.4.0`. Requires WP 6.7+, PHP 7.4+.
+Current version: `2.5.0`. Requires WP 6.7+, PHP 7.4+.
 
 ## Build & tooling
 
@@ -54,9 +54,9 @@ there.
 ### Two kinds of feature
 1. **Custom blocks** — `src/blocks/<name>/` with `block.json`, `edit.js`,
    `render.php` (dynamic, server-rendered), styles. Examples: `card`, `carousel`,
-   `carousel-slide`, `tabs`, `tab`, `metric`, `milestone`, `boxout`, `eyebrow`,
+   `carousel-slide`, `composition`, `tabs`, `tab`, `metric`, `milestone`, `boxout`, `eyebrow`,
    `layer`, `modal`, `multibutton`, `multibutton-button`, `overlay`, `sidler`,
-   `stack`.
+   `stack` (superseded by `composition`; hidden from the inserter).
 2. **Variations / enhancements of core blocks** — `src/{fadie,fixie,iconic,kinetic,zoomer}/`.
    These attach to core blocks via `render_block_core/*` filters or
    `get_block_type_variations` and are toggled by a CSS class (e.g. `ok-zoomer`,
@@ -134,6 +134,16 @@ records the findings it came from.
   under `.flair-modal-dialog` is the enhanced state. `flair_modal_id()` and
   `sanitizeModalId()` in `edit.js` must agree, or editor-written triggers won't
   match rendered IDs.
+
+- **A composition's movement is one formula.** Scroll drift and follow-the-mouse
+  both only set `--flair-shift-x/-y` (-1 to 1) on `.flair-composition`; each
+  layer multiplies that by its depth. Drift animates the registered
+  `--flair-shift-y` rather than the layers, so it can't collide with a layer's
+  own entrance animation. "Slide into place" *is* an entrance animation
+  (`data-flair-animate="settle"`, written by `template-parts/layer.php`).
+  `flair_layer_placement()` in `flair.php` and `placement.js` in the layer block
+  must agree. Layers are shared with the old `stack` block, which ignores all of
+  their settings, so scope layer styles under `.flair-composition`.
 
 - **Cards and overlays can use the current post** (`source: "post"`), for
   Query Loops. Both read `postId` from block context. On the front end

@@ -1,9 +1,22 @@
-/**
- * The following styles get applied inside the editor only.
- *
- * Replace them with your own styles or remove the file completely.
- */
+/* An empty layer needs a shape, so it can be seen and selected. */
+.flair-layer:has( > .block-list-appender:only-child ) {
+	min-height: 6rem;
+	outline: 1px dashed currentColor;
+	outline-offset: -1px;
+}
 
-.wp-block-create-block-layer {
-	border: 1px dotted #f00;
+/* The editor wraps a selected image in a box with its own fixed size. */
+.flair-composition > .flair-layer > .wp-block-image {
+	.components-resizable-box__container {
+		max-width: none !important;
+		width: 100% !important;
+	}
+}
+.flair-composition > .flair-layer.is-fill.has-one-block > .wp-block-image {
+	> img,
+	.components-resizable-box__container,
+	.components-placeholder {
+		height: 100% !important;
+		min-height: 0;
+	}
 }

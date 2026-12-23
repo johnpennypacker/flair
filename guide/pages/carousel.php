@@ -14,7 +14,7 @@ return [
 		) ) ),
 		example( 'One per page', flair( 'carousel', [ 'perpage' => '1' ], array_map(
 			fn( $s ) => flair( 'carousel-slide', [], [ overlay( "{{title:$s[0]}}", "{{url:$s[0]}}", $s[1], [ 'aspect' => '16-9' ] ) ] ),
-			[ [ 'overlay', 'meadow' ], [ 'stack', 'lilies' ], [ 'zoomer', 'buttercup' ] ]
+			[ [ 'overlay', 'meadow' ], [ 'composition', 'lilies' ], [ 'zoomer', 'buttercup' ] ]
 		) ) ),
 	],
 	'guidelines'    => [ 'Use four to eight slides. Show fewer in a row of [[card|cards]], and give a longer list its own page.', 'Give every slide the same kind of content, at about the same length.', 'Keep the arrows or the dots on so people can tell there’s more to see.' ],

@@ -144,8 +144,9 @@ function asset( string $name ): array {
 function image( string $name, array $a = [] ): string {
 	$i = asset( $name );
 	$a = [ 'id' => $i['id'], 'sizeSlug' => 'full', 'linkDestination' => 'none' ] + $a;
+	$s = empty( $a['aspectRatio'] ) ? '' : ' style="aspect-ratio:' . $a['aspectRatio'] . ';object-fit:' . ( $a['scale'] ?? 'cover' ) . '"';
 	$c = 'wp-block-image size-full' . ( empty( $a['className'] ) ? '' : ' ' . $a['className'] );
-	return '<!-- wp:image' . attrs( $a ) . " -->\n<figure class=\"$c\"><img src=\"{$i['url']}\" alt=\"" . esc_attr( $i['alt'] ) . "\" class=\"wp-image-{$i['id']}\"/></figure>\n<!-- /wp:image -->";
+	return '<!-- wp:image' . attrs( $a ) . " -->\n<figure class=\"$c\"><img src=\"{$i['url']}\" alt=\"" . esc_attr( $i['alt'] ) . "\" class=\"wp-image-{$i['id']}\"$s/></figure>\n<!-- /wp:image -->";
 }
 
 /** A full-screen Cover, for the fadie and fixie variations. */

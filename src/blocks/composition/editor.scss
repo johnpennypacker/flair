@@ -1,0 +1,4 @@
+/* Core offers the layouts in a narrow column; let them share a row. */
+.wp-block-flair-composition .block-editor-block-variation-picker__variations {
+	flex-wrap: wrap;
+}

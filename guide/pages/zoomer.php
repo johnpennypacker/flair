@@ -26,5 +26,5 @@ HTML,
 	'properties'    => [ '--z' => [ '2', 'The magnification, set on `.zoomer`. The lens gets smaller as it goes up.' ] ],
 	'authors'       => [ 'JavaScript sets the mouse’s position on the figure as `--mouse-pct-x` and `--mouse-pct-y`.' ],
 	'css'           => ".ok-zoomer .zoomer { --z: 3; }",
-	'related'       => [ '[[modal]] for showing a larger version that everyone can open', '[[stack]] for another effect that follows the mouse' ],
+	'related'       => [ '[[modal]] for showing a larger version that everyone can open', '[[composition]] for another effect that follows the mouse' ],
 ];

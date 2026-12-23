@@ -1,0 +1,251 @@
+/**
+ * A composition is one grid cell that every layer shares. A layer either fills
+ * the cell or sits at one of nine positions in it, at a percentage width.
+ *
+ * The layer's numbers arrive as custom properties, set inline by
+ * template-parts/layer.php, so the rules here (and the unstacked layout at the
+ * bottom) decide how to use them.
+ */
+
+// Scroll drift animates this number instead of moving the layers directly, so
+// it can't collide with a layer's own entrance animation.
+@property --flair-shift-y {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+
+.flair-composition {
+	// How far a layer moves for each step of depth.
+	--flair-composition-travel: 0px;
+
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr );
+	// Not minmax( 0, 1fr ), which would let tall text overflow the shape.
+	grid-template-rows: 1fr;
+	position: relative;
+
+	// The shape is a minimum. `clip` rather than `hidden` lets text that needs
+	// more room make the composition taller instead of being cut off.
+	.shape-3-2 > & {
+		aspect-ratio: 3/2;
+	}
+	.shape-16-9 > & {
+		aspect-ratio: 16/9;
+	}
+	.shape-1-1 > & {
+		aspect-ratio: 1;
+	}
+	.shape-2-3 > & {
+		aspect-ratio: 2/3;
+	}
+	.edges-crop > & {
+		overflow: clip;
+	}
+
+	> .flair-layer {
+		box-sizing: border-box;
+		grid-area: 1 / 1;
+		isolation: isolate;
+		min-width: 0;
+		position: relative;
+
+		// Layers further forward move more.
+		--flair-layer-depth: 3;
+		&:nth-child(1) {
+			--flair-layer-depth: 0;
+		}
+		&:nth-child(2) {
+			--flair-layer-depth: 1;
+		}
+		&:nth-child(3) {
+			--flair-layer-depth: 2;
+		}
+		--flair-layer-reach: calc( var( --flair-depth, var( --flair-layer-depth ) ) * var( --flair-composition-travel ) );
+	}
+
+	> .flair-layer:not( .is-fill ) {
+		align-self: center;
+		justify-self: center;
+		left: var( --flair-layer-x, 0% );
+		rotate: var( --flair-layer-rotate, none );
+		top: var( --flair-layer-y, 0% );
+		width: var( --flair-layer-width, 60% );
+
+		&[class*="is-position-top"] {
+			align-self: start;
+		}
+		&[class*="is-position-bottom"] {
+			align-self: end;
+		}
+		&[class*="-left"] {
+			justify-self: left;
+		}
+		&[class*="-right"] {
+			justify-self: right;
+		}
+	}
+
+	// Images are as wide as their layer. One that's alone in a layer that
+	// fills the composition covers it, and so does a cover. `.has-one-block`
+	// comes from the block count: `:only-child` isn't reliable in the editor,
+	// which puts elements of its own beside a selected block.
+	> .flair-layer > .wp-block-image {
+		margin: 0;
+
+		img {
+			width: 100%;
+		}
+	}
+
+	> .flair-layer.is-fill.has-one-block > :is( .wp-block-image, .wp-block-cover ) {
+		box-sizing: border-box;
+		height: 100%;
+		margin: 0;
+		min-height: 0;
+		width: 100%;
+	}
+
+	> .flair-layer.is-fill.has-one-block > .wp-block-image {
+		display: grid;
+		grid-template-rows: minmax( 0, 1fr ) auto;
+
+		img {
+			height: 100%;
+			max-width: none;
+			object-fit: cover;
+		}
+	}
+
+	// With a set shape, a photo that fills the composition is cropped to it
+	// and doesn't make it taller.
+	[class*="shape-"]:not( .shape-auto ) > & > .flair-layer.is-fill.has-one-block > .wp-block-image {
+		inset: 0;
+		position: absolute;
+	}
+}
+
+:where( .flair-composition > .flair-layer ) {
+	> :first-child {
+		margin-block-start: 0;
+	}
+	> :last-child {
+		margin-block-end: 0;
+	}
+}
+
+/* Motion */
+
+.flair-composition-wrapper {
+	&.strength-subtle > .flair-composition {
+		--flair-composition-travel: min( .5rem, 1vw );
+	}
+	&.strength-medium > .flair-composition {
+		--flair-composition-travel: min( 1rem, 2vw );
+	}
+	&.strength-strong > .flair-composition {
+		--flair-composition-travel: min( 2rem, 4vw );
+	}
+
+	&.motion-scroll,
+	&.motion-mouse {
+		> .flair-composition > .flair-layer {
+			translate:
+				calc( var( --flair-shift-x, 0 ) * var( --flair-layer-reach ) )
+				calc( var( --flair-shift-y, 0 ) * var( --flair-layer-reach ) );
+		}
+
+		// Anything that fills a cropped composition is enlarged by as much as
+		// it moves, so its edges never show.
+		&.edges-crop > .flair-composition > .flair-layer.is-fill {
+			margin: calc( -1 * var( --flair-layer-reach ) );
+		}
+	}
+
+	&.motion-mouse > .flair-composition > .flair-layer {
+		transition: translate .3s ease-out;
+	}
+
+	// Slide into place. flair.js runs this as an entrance animation; the
+	// layer comes from the side of the composition it sits on.
+	&.motion-settle > .flair-composition > .flair-layer {
+		--flair-settle: calc( 3 * ( var( --flair-composition-travel ) + var( --flair-layer-reach ) ) );
+		--flair-settle-x: 0px;
+		--flair-settle-y: var( --flair-settle );
+
+		&.is-fill {
+			--flair-settle-y: 0px;
+		}
+		&[class*="is-position-top"] {
+			--flair-settle-y: calc( -1 * var( --flair-settle ) );
+		}
+		&[class*="is-position-center-"]:not( .is-position-center-center ) {
+			--flair-settle-y: 0px;
+		}
+		&[class*="-left"] {
+			--flair-settle-x: calc( -1 * var( --flair-settle ) );
+		}
+		&[class*="-right"] {
+			--flair-settle-x: var( --flair-settle );
+		}
+	}
+}
+
+@keyframes flair-entrance-settle {
+	from {
+		opacity: 0;
+		translate: var( --flair-settle-x, 0 ) var( --flair-settle-y, 0 );
+	}
+}
+
+@keyframes flair-composition-drift {
+	from {
+		--flair-shift-y: 1;
+	}
+	to {
+		--flair-shift-y: -1;
+	}
+}
+
+// Browsers without scroll-driven animations show the layers at rest.
+@supports ( animation-timeline: view() ) {
+	.flair-composition-wrapper.motion-scroll > .flair-composition {
+		animation: flair-composition-drift linear both;
+		animation-timeline: view();
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.flair-composition-wrapper[class] > .flair-composition {
+		--flair-composition-travel: 0px;
+		animation: none;
+	}
+}
+
+/* Unstacked on phones: one layer after another, in order. */
+@media ( max-width: 600px ) {
+	.flair-composition-wrapper.is-unstacked-on-mobile[class] > .flair-composition {
+		--flair-composition-travel: 0px;
+		aspect-ratio: auto;
+		display: flex;
+		flex-direction: column;
+		gap: var( --wp--style--block-gap, 1rem );
+
+		> .flair-layer[class] {
+			align-self: stretch;
+			inset: auto;
+			margin: 0;
+			rotate: none;
+			width: auto;
+
+			> .wp-block-image {
+				height: auto;
+				position: static;
+
+				img {
+					height: auto;
+				}
+			}
+		}
+	}
+}
