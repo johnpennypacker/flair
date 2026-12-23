@@ -30,7 +30,6 @@
 	flex-direction: column;
 	justify-content: flex-end;
 	position: relative;
-	transition: transform .2s ease-in-out;
 	width: 100%;
 
 
@@ -95,6 +94,11 @@
 	// different clothes and their linking behaviour is kept in step.
 	//
 	// Below the prose, so .misc stays selectable.
+	.link {
+		color: inherit;
+		text-decoration: inherit;
+	}
+
 	:where(.title) a::after {
 		content: '';
 		position: absolute;
@@ -131,12 +135,22 @@
 	aspect-ratio: auto;
 }
 
-// Triggered from the wrapper, not the element that moves -- see the note on
-// the same rule in blocks/card/style.scss.
+// The wrapper lifts, with a strip below it to hold the hover -- see the note on
+// the same rules in blocks/card/style.scss.
+:where(.flair-overlay-wrapper) {
+	position: relative;
+	transition: transform .2s ease-in-out;
+}
 :where(.flair-overlay-wrapper:hover, .flair-overlay-wrapper:focus-within) {
-	.flair-overlay {
-		transform: translateY(-2px);
-	}
+	transform: translateY(-2px);
+}
+:where(.flair-overlay-wrapper:hover)::after {
+	content: '';
+	height: 3px;
+	inset: 100% 0 auto;
+	position: absolute;
+}
+:where(.flair-overlay-wrapper:hover, .flair-overlay-wrapper:focus-within) {
 	.media :is( img, video ) {
 		transform: scale(1.03);
 	}

@@ -5,6 +5,34 @@ All notable changes to the **Flair** plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0]
+
+### Added
+- A guide to every block and effect, in `guide/`. It imports into any site as
+  ordinary pages and works with any theme. See `guide/README.md`.
+
+### Fixed
+- Cards and overlays lift as one piece on hover. The border and background
+  stayed behind, which opened a gap above a card's bottom border.
+  A carousel leaves room for the lift, so it doesn't cut off the top.
+- A fixie's overlay color fades in with its image. It used to darken the whole
+  page as soon as the fixie's edge was on screen.
+- A multibutton's main button and an overlay's title use the block's text
+  color, not the theme's link color.
+- Multibutton widths are measured against the text column, not the full width of
+  the page. 100% is the whole column, and other widths leave room for the gap
+  between buttons in a row, as WordPress's own buttons do.
+- Blocks with padding, and iconic text, no longer stick out past the text column
+  in themes that don't set `box-sizing`.
+- A metric with a background color has space around its text.
+- The first milestone in a timeline keeps the space above it.
+
+### Theme authors
+- The hover lift is on `.flair-card-wrapper` and `.flair-overlay-wrapper`, where
+  it was on `.flair-card` and `.flair-overlay`. A theme that sets its own
+  `transform` on the inner element should move it to the wrapper, or the block
+  lifts twice.
+
 ## [2.3.1]
 
 ### Fixed

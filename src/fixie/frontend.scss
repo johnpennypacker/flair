@@ -27,8 +27,11 @@
 		position: fixed;
 		z-index: -1;
 	}
-	// honor the overlay settings a designer sets in the editor
+	// The overlay comes and goes with the image. Its opacity is the designer's
+	// setting, so the fade is a filter, which multiplies with it. Without one the
+	// overlay covers the whole page as soon as the fixie's edge is on screen.
 	&[data-is-intersecting="true"]:has(img) span.wp-block-cover__background {
+		filter: opacity( calc( (var(--intersection-ratio) - var(--minIntersection)) / (1 - var(--minIntersection)) ) );
 		position: fixed;
 		z-index: -1;
 	}

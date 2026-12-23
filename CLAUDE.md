@@ -7,7 +7,7 @@ Guidance for Claude Code (and humans) working in this repository.
 **Flair** is a WordPress plugin ("Fanciful add-ons. Take two.") that ships a
 collection of custom Gutenberg blocks plus several block *variations* and
 *enhancements* that decorate WordPress core blocks. Author: John Pennypacker.
-Current version: `2.3.1`. Requires WP 6.7+, PHP 7.4+.
+Current version: `2.4.0`. Requires WP 6.7+, PHP 7.4+.
 
 ## Build & tooling
 
@@ -159,6 +159,10 @@ records the findings it came from.
 - Several templates read block attributes without `isset`/`??` guards and rely
   on `block.json` defaults being present. Prefer null-coalescing when adding new
   attribute reads.
+- The user guide's source is in `guide/`. When a block's settings, markup or
+  behavior change, update its file in `guide/pages/` and run the import, which
+  warns about anything that no longer matches. Keep it theme-neutral (see
+  `guide/README.md`).
 - Flair is GitHub-only (never submitted to WordPress.org), so it has a
   `README.md` and no `readme.txt`. On a version change, keep the `flair.php`
   header, `package.json` (and `package-lock.json`'s root version), every

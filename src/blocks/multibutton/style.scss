@@ -13,17 +13,20 @@
 	position: relative;
 /* 	padding: .75rem 1rem; */
 
+	// Each width gives up its share of the gap, so that widths adding up to 100%
+	// fit on one row, as core's Button does.
+	--flair-multibutton-room: 100%;
 	&.flair-width-25 {
-		width: calc(25% - var(--wp--style--block-gap, .5em) * .5);
+		width: calc( var( --flair-multibutton-room ) * .25 - var( --wp--style--block-gap, .5em ) * .75 );
 	}
 	&.flair-width-50 {
-		width: calc(50% - var(--wp--style--block-gap, .5em) * .5);
+		width: calc( var( --flair-multibutton-room ) * .5 - var( --wp--style--block-gap, .5em ) * .5 );
 	}
 	&.flair-width-75 {
-		width: calc(75% - var(--wp--style--block-gap, .5em) * .5);
+		width: calc( var( --flair-multibutton-room ) * .75 - var( --wp--style--block-gap, .5em ) * .25 );
 	}
 	&.flair-width-100 {
-		width: calc(100% - var(--wp--style--block-gap, .5em) * .5);
+		width: var( --flair-multibutton-room );
 	}
 
 	/** round off the corners **/
@@ -113,7 +116,7 @@
 		z-index: 12;
 	}
 
-	.dropdown-toggle, a, .dropdown-item {
+	.dropdown-toggle, .action, .dropdown-item {
 		color: currentColor;
 		text-decoration: none;
 	}
@@ -186,4 +189,8 @@
 	}
 }
 
-
+/* In a constrained layout the container is often the full width of the page, and
+   only its children are held to the text column. Measure against the column. */
+:where( .is-layout-constrained > .flair-multibutton ) {
+	--flair-multibutton-room: min( 100%, var( --wp--style--global--content-size, 100% ) );
+}

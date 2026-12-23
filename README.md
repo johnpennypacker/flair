@@ -3,7 +3,7 @@
 Fanciful add-ons for the block editor: a set of custom blocks plus enhancements
 for core blocks.
 
-- **Version:** 2.3.1
+- **Version:** 2.4.0
 - **Requires:** WordPress 6.7+, PHP 7.4+
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
@@ -44,6 +44,13 @@ copy when there is one and falls back to its bundled template otherwise.
 
 For styling — the custom properties to define and the structure not to remove —
 see [THEMING.md](THEMING.md).
+
+## Guide
+
+`guide/` holds a guide to every block and effect, for editors and theme authors.
+Import it into any site with
+`wp eval-file wp-content/plugins/flair/guide/import.php`. See
+[guide/README.md](guide/README.md).
 
 ## Development
 

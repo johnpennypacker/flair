@@ -18,6 +18,12 @@
 
 }
 
+/* Padding and borders count toward a block's width, as they do on core's Group,
+   so a block with a background lines up with the text around it. */
+:where( [class*='wp-block-flair-'], .iconic ) {
+	box-sizing: border-box;
+}
+
 ul.wp-block-columns {
 	margin-inline-start: 0;
 	padding-inline-start: 0;

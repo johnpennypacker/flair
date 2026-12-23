@@ -94,6 +94,13 @@
 		}
 	}
 
+	/* The scroller clips at its edges, so it reaches 2px higher than its slides.
+	   Without that, a card loses its top border when it lifts on hover. */
+	> .flair-carousel {
+		margin-block-start: -2px;
+		padding-block-start: 2px;
+	}
+
 	& .flair-carousel-slide {
 		flex: 0 0 auto;
 		scroll-snap-align: start;

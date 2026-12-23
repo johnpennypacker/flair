@@ -6,6 +6,7 @@
 .editorconfig
 .claude
 src
+guide
 tools
 node_modules
 package.json

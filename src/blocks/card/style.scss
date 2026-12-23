@@ -9,7 +9,6 @@
 	flex-direction: column;
 	justify-content: flex-end;
 	position: relative;
-	transition: transform .2s ease-in-out;
 	width: 100%;
 
 	&:has(.link) {
@@ -156,19 +155,33 @@
 /**
  * Hover state, triggered from the wrapper.
  *
- * It used to hang off `.flair-card:hover` -- which moves the very element that
- * owns the hover. Near the card's bottom edge the pointer falls outside as it
- * rises, hover drops, it falls back, and the card oscillates under the cursor.
- * The wrapper is right there and never moves.
+ * The wrapper is what lifts, because it carries the border, the background and
+ * the shadow. Lifting `.flair-card` inside it opened a gap above the bottom
+ * border.
+ *
+ * Moving the element that owns the hover has a catch: at the card's bottom edge
+ * the pointer falls outside as it rises, hover drops, it falls back, and the
+ * card oscillates under the cursor. The ::after is a strip just below the card
+ * that keeps the pointer inside while it's up.
  *
  * Wrapped in :where() so the weight matches what `.flair-card:hover` used to
  * be, rather than climbing to (0,2,0) and taking the rule out of reach of a
  * theme's own hover styling.
  */
+:where(.flair-card-wrapper) {
+	position: relative;
+	transition: transform .2s ease-in-out;
+}
 :where(.flair-card-wrapper:hover, .flair-card-wrapper:focus-within) {
-	.flair-card {
-		transform: translateY(-2px);
-	}
+	transform: translateY(-2px);
+}
+:where(.flair-card-wrapper:hover)::after {
+	content: '';
+	height: 3px;
+	inset: 100% 0 auto;
+	position: absolute;
+}
+:where(.flair-card-wrapper:hover, .flair-card-wrapper:focus-within) {
 	.media img {
 		transform: scale(1.03);
 	}

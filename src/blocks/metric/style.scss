@@ -17,6 +17,13 @@
 
 }
 
+/* A background needs room around the text. A theme's or author's padding wins. */
+:where( .flair-metric-wrapper.has-background ) {
+	padding: var( --wp--style--block-gap, 1rem );
+}
+:where( .flair-metric-wrapper.has-background .flair-metric ) {
+	margin-bottom: 0;
+}
 
 a.flair-metric-wrapper {
 	display: block; /** behave like the div it would otherwise have been **/

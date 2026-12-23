@@ -116,6 +116,12 @@ exists as the surface a theme hangs a shadow on:
 you don't want instead — `box-shadow: none`, `background: none`. Its transition
 is named `box-shadow`, so a shadow you add still animates.
 
+**On hover, the wrapper lifts**, not the block inside it, so the border and
+background move too. Change or stop the lift on `.flair-card-wrapper:hover` and
+`.flair-overlay-wrapper:hover`. The wrapper's `::after` is an invisible strip
+below the raised block that keeps the pointer from falling off its edge. Don't
+reuse it.
+
 ### `.title a::after` — the stretched link
 
 The heading is the link semantically; the whole block is the link visually. That
